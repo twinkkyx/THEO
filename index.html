@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Theo - Poetry Guidance Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="login-card">
+          <p class="eyebrow">Theo private beta</p>
+          <h1 id="loginTitle">Ask a famous poet how your poem wants to become itself.</h1>
+          <p class="login-copy">
+            Theo builds a living profile of your poetry voice, then routes your draft through
+            fine-tuned digital poet identities for sharper, more personal revision notes.
+          </p>
+          <form id="loginForm" class="login-form">
+            <label>
+              Email
+              <input type="email" id="emailInput" value="poet@theo.demo" required />
+            </label>
+            <label>
+              Access phrase
+              <input type="password" id="passwordInput" value="orange-lyric" required />
+            </label>
+            <button type="submit">Enter Theo</button>
+          </form>
+          <div class="api-row" aria-label="demo api status">
+            <span class="status-dot"></span>
+            <span>Simulated API connected</span>
+            <span class="endpoint">/v1/poet-clones</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace hidden" id="workspace" aria-label="Theo workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Theo guidance console</p>
+            <h2>Poetry identities, tuned to your voice</h2>
+          </div>
+          <button class="fingerprint-button" id="fingerprintButton" type="button" aria-haspopup="dialog">
+            <span class="fingerprint-icon" aria-hidden="true"></span>
+            Poetry fingerprint
+          </button>
+        </header>
+
+        <div class="dashboard">
+          <aside class="identity-panel" aria-label="AI identity selection">
+            <div class="panel-heading">
+              <h3>Select an AI identity</h3>
+              <span class="api-pill">Corpus expanded</span>
+            </div>
+            <div class="identity-grid" id="identityGrid"></div>
+
+            <div class="blend-card">
+              <div class="panel-heading">
+                <h3>Mix poet personalities</h3>
+                <span class="api-pill purple">Dynamic blend</span>
+              </div>
+              <p>
+                Combine several voices for layered guidance. Theo will balance craft pressure,
+                emotional register, and image logic.
+              </p>
+              <div class="blend-options" id="blendOptions"></div>
+              <button id="blendButton" type="button">Create blended advisor</button>
+            </div>
+
+            <div class="dataset-card">
+              <p class="eyebrow">Dataset index</p>
+              <strong>48,216 annotated poem fragments</strong>
+              <span>line breaks, motifs, rhetorical turns, revision notes, and era-specific craft moves</span>
+              <div class="dataset-meter">
+                <i></i>
+              </div>
+            </div>
+          </aside>
+
+          <section class="chat-panel" aria-label="Poetry chat">
+            <div class="chat-hero">
+              <div>
+                <p class="eyebrow">Now consulting</p>
+                <h3 id="activePoetName">Emily Dickinson</h3>
+                <p id="activePoetDescription">
+                  Compressed lightning, slant rhyme, and charged silence.
+                </p>
+              </div>
+              <div class="model-card">
+                <span class="status-dot"></span>
+                <span id="modelStatus">identity.fetch("dickinson")</span>
+              </div>
+            </div>
+
+            <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+
+            <form class="composer" id="composerForm">
+              <label class="sr-only" for="draftInput">Paste a poem draft or idea</label>
+              <textarea
+                id="draftInput"
+                placeholder="Paste a poem draft or idea here. Try: A city garden after rain, orange peels glowing near the subway stairs..."
+                required
+              ></textarea>
+              <button type="submit">Ask for guidance</button>
+            </form>
+          </section>
+
+          <aside class="history-panel" aria-label="Saved consultations">
+            <div class="panel-heading">
+              <h3>Consultations</h3>
+              <span class="api-pill">stored</span>
+            </div>
+            <p class="history-help">
+              Chats save under each poet. Click a poet heading to inspect how Theo has
+              personalized that identity for you.
+            </p>
+            <div class="history-list" id="historyList"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <section class="modal-card">
+        <button class="close-button" type="button" data-close-modal aria-label="Close">x</button>
+        <p class="eyebrow" id="profileEyebrow">Personalization report</p>
+        <h2 id="profileTitle">Your poetry identity</h2>
+        <div id="profileBody"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
